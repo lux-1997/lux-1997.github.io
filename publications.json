@@ -1,5 +1,29 @@
 {
   "publications": [
+    {
+  "title": "MIPR: A Benchmark for Reasoning-Intensive Multimodal Intent-to-Product Retrieval with Multi-Category Solutions",
+  "authors": [
+    "Qiang Li*",
+    "Xuan Lu*",
+    "Jian Ruan",
+    "Manxi Lin",
+    "Jiacheng Chen",
+    "Wen Shen",
+    "Zhihua Wei",
+    "Xiaoyu Shen",
+    "Dan Ou",
+    "Xiangheng Kong",
+    "Junjun Zheng"
+  ],
+  "venue": "KDD 2027",
+  "thumbnail": "images/thumbs/mipr.png",
+  "selected": 1,
+  "award": "",
+  "links": {
+    "pdf": "https://arxiv.org/abs/2611.22509",
+    "dataset": "https://huggingface.co/datasets/leequeue/MIPR"
+  }
+},
   {
       "title": "When Should Queries Be Decomposed? A Stage-Aware Study of Query Decomposition for Multi-Condition Retrieval",
       "authors": [
