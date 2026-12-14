@@ -23,7 +23,7 @@ function openMedia(html){
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()})
 $('#closeModal').onclick=()=>modal.close()
 modal.addEventListener('close',()=>media.replaceChildren())
-$('#watch').onclick=()=>openMedia('<video autoplay playsinline controls poster="assets/poster.jpg" src="assets/film.mp4"></video>')
+$('#watch').onclick=()=>openMedia('<video autoplay playsinline controls poster="assets/poster.jpg" src="assets/film.mp4?v=88fb894316"></video>')
 document.addEventListener('click',e=>{
   const fig=e.target.closest('[data-fig]')
   if(fig)openMedia('<img src="assets/'+fig.dataset.fig+'" alt="'+fig.textContent.trim()+'">')
