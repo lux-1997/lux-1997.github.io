@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omni2vec</title>
+<link rel="canonical" href="https://lux-1997.github.io/omni2vec/">
+<meta property="og:title" content="omni2vec">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lux-1997.github.io/omni2vec/">
+<meta property="og:image" content="https://lux-1997.github.io/omni2vec/assets/poster.jpg">
+<meta property="og:description" content="Open training code, data mixtures, 3B and 7B checkpoints, and training logs for omni-modal embeddings.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A fully open training recipe for text, image, video and audio embeddings. Explore multi-positive contrastive learning, scaling and distillation. Download 3B and 7B weights.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/SpaceGrotesk_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+<script defer src="app.js"></script>
+</head><body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.1a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.51-1.3-1.25-1.64-1.25-1.64-1.01-.7.08-.68.08-.68 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.22.71-1.51-2.49-.29-5.1-1.25-5.1-5.55 0-1.22.44-2.23 1.15-3-.11-.28-.49-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.6 10.6 0 0 1 5.62 0c2.14-1.45 3.07-1.15 3.07-1.15.61 1.54.23 2.68.12 2.96a4.36 4.36 0 0 1 1.15 3c0 4.32-2.63 5.26-5.13 5.54.41.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 1.1Z"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M13 2.5H5.5a1 1 0 0 0-1 1v17a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1V9L13 2.5Z"/><path d="M13 3v6h6M8.5 13H15m-6.5 4h5"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7Z M3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4.9v14.2c0 .9.9 1.3 1.6.9l11-7.1c.6-.4.6-1.4 0-1.8L8.6 4c-.7-.4-1.6 0-1.6.9Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="3"/><circle cx="8.3" cy="8.5" r="1.6"/><path d="m3 18 5-5 3 3 5-6 5 6"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 2v20m4.5-15v10M21 9v6"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="m15 10 6-4v12l-6-4Z"/></symbol>
+<symbol id="type" viewBox="0 0 24 24"><path d="M4 8V5h16v3m-8-3v15m-4 0h8"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="13" rx="2"/><path d="M15.5 5V4c0-1-.8-1.5-1.7-1.5H5A2 2 0 0 0 3 4.5v9.8A1.8 1.8 0 0 0 4.8 16H5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+</svg>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><img src="icon.svg" alt="">Omni2Vec</a>
+<nav id="navlinks"><a href="#method" data-zh="训练方法">Training</a><a href="#results" data-zh="实验结果">Results</a><a href="#next" data-zh="研究方向">Build on it</a><a href="#examples" data-zh="检索示例">Examples</a><a href="#resources" data-zh="开源资源">Resources</a><a href="#citation" data-zh="引用">Citation</a></nav>
+<div class="tools"><button id="lang" aria-label="切换至中文"><svg><use href="#globe"/></svg><span>中文</span></button><a class="github" aria-label="GitHub" href="https://github.com/EIT-NLP/Omni2Vec"><svg><use href="#git"/></svg>GitHub</a><button id="menuButton" aria-expanded="false" aria-controls="navlinks" aria-label="菜单 / Menu"><svg><use href="#menu"/></svg></button></div></div></header>
+<main id="home">
+<section class="hero">
+<div class="wrap split">
+<div class="lead">
+<div class="eyebrow"><i></i><b data-zh="开放研究">OPEN RESEARCH</b></div>
+<h1>Omni<span>2</span>Vec</h1>
+<h2 data-zh="全模态向量模型，开放完整训练流程。">A fully open recipe for omni-modal embeddings.</h2>
+<p data-zh="用同一个编码器检索文本、图像、视频和音频。我们公开了代码、数据配比、模型权重和训练日志，欢迎从这里开始，验证你的想法。">Train one encoder for text, images, video and audio. Start with our code, public data mix, checkpoints and logs, then test your own ideas.</p>
+<div class="actions"><a class="btn primary" href="https://arxiv.org/abs/2612.09747v1"><svg><use href="#doc"/></svg><span data-zh="阅读论文">Paper</span></a>
+<a class="btn" href="https://huggingface.co/EIT-NLP/Omni2Vec-7B"><svg><use href="#cube"/></svg><span data-zh="7B 权重">7B weights</span></a>
+<button class="watch" id="watch"><span class="play"><svg><use href="#play"/></svg></span><span data-zh="英文短片">Watch film</span><small>00:48</small></button></div>
+</div>
+<div class="art" aria-hidden="true">
+<canvas width="1450" height="1190" id="cloud"></canvas>
+<div class="float tx"><div><svg><use href="#type"/></svg>Text</div><strong>A dog barking</strong></div>
+<div class="float ph"><img src="assets/beagle.webp" alt=""><div><svg><use href="#photo"/></svg>Image</div></div>
+<div class="float au"><div><svg><use href="#audio"/></svg>Audio</div><span class="wave"></span></div>
+<div class="float vd"><img src="assets/filmstill.webp" alt=""><div><svg><use href="#video"/></svg>Video</div></div>
+</div></div>
+</section>
+<section class="strip"><div class="wrap stats">
+<div><b>3B · 7B</b><span data-zh="开源模型权重">Open model weights</span></div>
+<div><b>3.17M</b><span data-zh="公开数据采样次数（含重复）">Training samples incl. repeats</span></div>
+<div><b>54.7</b><span data-zh="MMEB-V3 · 190 项任务均分">MMEB-V3 · 190 tasks</span></div>
+<div><b>+3.27<sup> pp</sup></b><span data-zh="Video18 · 纯 KL 对比 InfoNCE">Video18 · KL vs. InfoNCE</span></div>
+</div></section>
+<section class="block wrap" id="method">
+<div class="eyebrow"><i></i><b data-zh="训练方法">TRAINING RECIPE</b></div>
+<h2 data-zh="如何训练统一向量空间">How we train one embedding space</h2>
+<p class="intro" data-zh="冻结 Qwen2.5-Omni 的原始参数，用共享的 rank-16 LoRA 适配器学习检索。每批数据能提供什么监督信号，取决于三个选择。">We freeze the Qwen2.5-Omni backbone and train shared rank-16 LoRA adapters. Three choices shape what the encoder learns from each batch.</p>
+<div id="methods" class="tabs" role="group" aria-label="Training recipe / 训练方法"></div>
+<div id="recipe" class="recipe" aria-live="polite"></div>
+<div class="methodLinks">
+<button class="zoom" data-fig="framework.webp"><svg><use href="#open"/></svg><span data-zh="查看完整架构">View full architecture</span></button>
+<a href="https://github.com/EIT-NLP/Omni2Vec/blob/main/configs/omni2vec.yaml" data-zh="训练配置">Training configuration</a>
+<a href="https://github.com/EIT-NLP/Omni2Vec/blob/main/docs/training-data.md" data-zh="数据准备">Data preparation</a>
+</div></section>
+<section class="tint" id="results"><div class="wrap block">
+<div class="eyebrow"><i></i><b data-zh="基准评测">BENCHMARKS</b></div>
+<h2 data-zh="公开数据训练结果">Results on public training data</h2>
+<div id="measures" class="tabs" role="group" aria-label="Results / 实验结果"></div><div id="chart" aria-live="polite"></div>
+</div></section>
+<section id="next" class="block wrap">
+<div class="eyebrow"><i></i><b data-zh="基于 OMNI2VEC 继续研究">BUILD ON OMNI2VEC</b></div>
+<h2 data-zh="下一步，你想试什么？">What would you try next?</h2>
+<div class="directions">
+<div><div class="axis" data-zh="数据扩展">Data scaling</div>
+<h3 data-zh="增加新样本，还是增加训练轮次？">More data or more repeats?</h3>
+<p data-zh="随着训练所见的样本增加，7B 在同一配比下提高了 3.44 分。这里的样本数包含重复采样。">With the same mix, 7B gained 3.44 MMEB-V3 points as it saw more examples. These counts include repeated samples.</p>
+<div class="paired"><div><b>51.25</b><span data-zh="64 万条次">640K examples</span></div><strong>+3.44</strong><div><b>54.69</b><span data-zh="317 万条次">3.17M examples</span></div></div>
+<p class="trial" data-zh="试试固定更新步数，将一部分重复样本替换为新数据，比较同一预算下的收益。">Try replacing repeated samples with new data while keeping the total number of updates fixed.</p>
+<a href="https://github.com/EIT-NLP/Omni2Vec/tree/main/training_logs" data-zh="查看训练日志">Explore training logs</a></div>
+<div><div class="axis" data-zh="知识蒸馏">Knowledge distillation</div>
+<h3 data-zh="换一位教师，结果会怎样？">Which teacher helps most?</h3>
+<p data-zh="同一 7B 基座用 40 万视频文本对训练一轮，纯 KL 蒸馏在 18 个视频任务中的 15 项超过了 InfoNCE。">With the same 7B base and one epoch on 400K video–text pairs, KL alone beat InfoNCE on 15 of 18 video tasks.</p>
+<div class="paired"><div><b>44.37%</b><span>InfoNCE</span></div><strong>+3.27 pp</strong><div><b>47.64%</b><span data-zh="纯 KL">KL only</span></div></div>
+<p class="trial" data-zh="保持视频批次不变，换用领域教师模型，比较 Video18 的平均 Hit@1 和各任务得分。">Keep the video batches fixed and swap in a specialist teacher. Compare Video18 Hit@1 and the individual task scores.</p>
+<a href="https://github.com/EIT-NLP/Omni2Vec/tree/main/experiments" data-zh="查看蒸馏实验">Explore distillation experiments</a></div>
+</div></section>
+<section class="tint" id="examples"><div class="wrap block"><div class="eyebrow"><i></i><b data-zh="检索示例">RETRIEVAL EXAMPLES</b></div>
+<h2 data-zh="四种模态，共用一个索引">Four modalities, one index</h2>
+<div id="cases" class="tabs" role="group" aria-label="检索示例 / Examples"></div>
+<div class="stage" aria-live="polite" id="stage"></div>
+<div class="hint" data-zh="示例根据论文插图制作，试听音频为合成片段。此处未运行在线推理。">Illustrations based on the paper, with a synthetic audio sample. These examples do not run live inference.</div></div>
+</section>
+<section id="resources"><div class="wrap block">
+<div class="eyebrow"><i></i><b data-zh="开源资源">OPEN RESOURCES</b></div><h2 data-zh="复现并改进 Omni2Vec">Start your own run</h2>
+<div class="grid"><div><p data-zh="可以下载权重，也可以从头训练。欢迎在 GitHub 分享你的数据配比、教师模型对比和逐任务评测结果。">Download a checkpoint or train from the base model. We welcome new data mixtures, teacher comparisons and per-task results on GitHub.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/EIT-NLP/Omni2Vec"><svg><use href="#git"/></svg>GitHub</a>
+<a class="btn" href="https://huggingface.co/EIT-NLP/Omni2Vec-3B">Omni2Vec-3B</a><a class="btn" href="https://huggingface.co/EIT-NLP/Omni2Vec-7B">Omni2Vec-7B</a></div>
+</div><div class="code"><button data-copy="install" aria-label="Copy"><svg><use href="#copy"/></svg><span data-zh="复制">Copy</span></button><pre id="install">unzip Omni2Vec-main.zip
+cd Omni2Vec-main
+python -m pip install -r requirements.txt</pre></div></div>
+<div class="links"><a href="https://github.com/EIT-NLP/Omni2Vec/archive/refs/heads/main.zip" data-zh="下载源码 ZIP">Download source ZIP</a><a href="https://github.com/EIT-NLP/Omni2Vec/blob/main/docs/training-data.md" data-zh="数据准备">Data preparation</a><a href="https://github.com/EIT-NLP/Omni2Vec/blob/main/configs/omni2vec.yaml" data-zh="训练配置">Training recipe</a><a href="https://github.com/EIT-NLP/Omni2Vec/tree/main/training_logs" data-zh="训练日志">Training logs</a><a href="https://github.com/EIT-NLP/Omni2Vec/tree/main/scores" data-zh="评测明细">Score reports</a><a href="https://github.com/EIT-NLP/Omni2Vec/blob/main/configs/train.yaml" data-zh="数据配比">Data mixture</a></div>
+</div></section>
+<section id="citation" class="wrap block"><div class="grid">
+<div><div class="eyebrow"><i></i>ARXIV:2612.09747</div><h2 data-zh="引用论文">Citation</h2>
+<a class="paper" href="https://arxiv.org/abs/2612.09747v1">Omni2Vec: From Omni-Modal Language Models to Unified Embeddings</a>
+<p class="authors">Xuan Lu*, Haohang Huang*, Qiang Li, Weixiong Lin, Anhao Zhao, Junlong Tong, Yuxuan Zhang, Rui Meng, Xiaoyu Shen</p>
+<small data-zh="* 共同第一作者">* Equal contribution</small></div>
+<div class="code"><button data-copy="bib"><svg><use href="#copy"/></svg><span data-zh="复制 BibTeX">Copy BibTeX</span></button><pre id="bib">@misc{lu2026omni2vec,
+  title = {Omni2Vec: From Omni-Modal Language Models to Unified Embeddings},
+  author = {Xuan Lu and Haohang Huang and Qiang Li and Weixiong Lin and Anhao Zhao and Junlong Tong and Yuxuan Zhang and Rui Meng and Xiaoyu Shen},
+  year = {2026},
+  eprint = {2612.09747},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.IR},
+  url = {https://arxiv.org/abs/2612.09747}
+}</pre></div></div></section>
+</main>
+<footer><div class="wrap"><a href="#home" class="brand"><img src="icon.svg" alt="">Omni2Vec</a><a href="#home" data-zh="返回顶部">Back to top</a></div></footer>
+<dialog id="modal" aria-label="Omni2Vec"><button id="closeModal" aria-label="关闭 / Close"><svg><use href="#close"/></svg></button><div id="media"></div></dialog>
+</body></html>
